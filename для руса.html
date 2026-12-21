@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Артемчик</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f202a 0%, #203a43 50%, #2c5364 100%);
+    overflow: hidden;
+  }
+
+  /* Фоновые светящиеся пятна */
+  .spot {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 10s ease-in-out infinite alternate;
+  }
+  .spot-1 { width: 400px; height: 400px; background: #ff00cc; top: -50px; left: -50px; }
+  .spot-2 { width: 300px; height: 300px; background: #3333ff; bottom: -50px; right: -50px; animation-duration: 12s; }
+  .spot-3 { width: 350px; height: 350px; background: #00ffcc; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-duration: 15s; }
+
+  @keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, -20px); }
+  }
+
+  /* Карточка */
+  .card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    max-width: 450px;
+    color: white;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p { color: rgba(255, 255, 255, 0.8); margin-bottom: 30px; }
+
+  /* Кнопка */
+  .btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    color: white;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 204, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(51, 51, 255, 0.6);
+  }
+
+  /* --- ЛАЙТБОКС И ЭФФЕКТЫ --- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+  .lightbox.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Рамка с градиентом */
+  .frame-wrapper {
+    position: relative;
+    padding: 10px;
+    border-radius: 16px;
+    /* Анимация градиента */
+    background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ff00cc);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    
+    /* Эффект вылета (3D) */
+    transform: perspective(1000px) rotateX(30deg) scale(0.8);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .lightbox.active .frame-wrapper {
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .lightbox img {
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 12px;
+    /* Свечение картинки */
+    filter: drop-shadow(0 0 25px rgba(255, 0, 204, 0.8));
+    transition: filter 0.4s;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: white;
+    font-size: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .close-btn:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+  <!-- Фон -->
+  <div class="spot spot-1"></div>
+  <div class="spot spot-2"></div>
+  <div class="spot spot-3"></div>
+
+  <!-- Контент -->
+  <div class="card">
+    <h1>Нажми чтоб увидеть голые сиськи</h1>
+    <p>Нажми на кнопку, чтобы увидеть фото в красивом окне.</p>
+    <button class="btn" id="openBtn">Открыть фото</button>
+  </div>
+
+  <!-- Окно просмотра -->
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="closeBtn">&times;</button>
+    <div class="frame-wrapper">
+      <!-- СЮДА ВСТАВЬ СВОЮ КАРТИНКУ -->
+      <img src="image-21-12-26-11-40.jpeg" alt="Photo">
+    </div>
+  </div>
+
+<script>
+  const lightbox = document.getElementById('lightbox');
+  const openBtn = document.getElementById('openBtn');
+  const closeBtn = document.getElementById('closeBtn');
+
+  openBtn.addEventListener('click', () => {
+    lightbox.classList.add('active');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    lightbox.classList.remove('active');
+  });
+
+  // Закрытие по клику на фон
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('active');
+    }
+  });
+
+  // Закрытие по Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      lightbox.classList.remove('active');
+    }
+  });
+</script>
+
+</body>
+</html>
